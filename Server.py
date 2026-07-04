@@ -22,7 +22,7 @@ indexBuilder = FaissIndexBuilder(embedder)
 # Temporary for now, will be replaced by redis or a database in the future
 sessions = {}
 
-
+# The tool processes a document and stores the index and records in memory for later retrieval. The docId is the path to the document.
 @mcp.tool()
 def processDocument(path: str) -> str:
     """Ingest a PDF file or a folder of JSON files into a searchable index."""
@@ -35,7 +35,7 @@ def processDocument(path: str) -> str:
     sessions[path] = {"index": index, "records": records}
     return f"Ingested {len(records)} record(s) from {path}. Use docId='{path}' to query it."
 
-
+# The tool queries a previously processed document using the docId (which is the path passed to processDocument). It uses the Retriever and CatalogAssistant to answer the question.
 @mcp.tool()
 def queryDocument(question: str, docId: str) -> str:
     """Answer a question against a previously processed document (docId is the path passed to processDocument)."""
@@ -48,6 +48,17 @@ def queryDocument(question: str, docId: str) -> str:
     assistant = CatalogAssistant(retriever, client, model="gpt-4o-mini")
     return assistant.ask(question)
 
+# Process CSV for JSON formats
+def processData():
+    print("Processing data...")
+
+# Graph data for visualization
+def graphData():
+    print("Graphing data...")
+
+# Clean the data for analysis
+def cleanData():
+    print("Cleaning data...")
 
 if __name__ == "__main__":
     mcp.run()
