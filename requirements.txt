@@ -8,5 +8,5 @@ openai>=1.0
 faiss-cpu>=1.7.4
 pymupdf>=1.24
 pillow>=10.0
-pytesseract>=0.11
+pytesseract==0.3.13
 pylatex>=1.0

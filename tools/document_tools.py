@@ -1,3 +1,5 @@
+import os
+
 from openai import OpenAI
 
 from document_tool.loaders import PDFLoader, JSONFolderLoader
@@ -10,7 +12,7 @@ from document_tool.retrieval import Retriever, CatalogAssistant
 from mcp_instance import mcp
 from state import sessions
 
-client = OpenAI()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY")) if os.getenv("OPENAI_API_KEY") else OpenAI()
 embedder = EmbeddingClient(client)
 indexBuilder = FaissIndexBuilder(embedder)
 
