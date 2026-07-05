@@ -25,4 +25,5 @@ RUN pip install --upgrade pip \
 
 COPY . .
 
-CMD ["python", "Server.py"]
+EXPOSE 8000
+CMD ["python", "-u", "Server.py"]
