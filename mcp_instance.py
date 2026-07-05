@@ -1,10 +1,15 @@
 from fastmcp import FastMCP
-from fastmcp.utilities.types import Image
 from mcp.types import Icon
+from fastmcp.utilities.types import Image
 
-icon_data_uri = Image(path=r"C:\Users\nvnpr\OneDrive\Pictures\Screenshots\Screenshot 2026-07-05 113015.png").to_data_uri()
+icon_data_uri = None
+if Image is not None:
+    try:
+        icon_data_uri = Image(path=".Image/logo.png").to_data_uri()
+    except Exception:
+        icon_data_uri = None
 
 mcp = FastMCP(
     name="Research Assistant",
-    icons=[Icon(src=icon_data_uri, mimeType="image/png", sizes=["48x48"])],
+    icons=[Icon(src=icon_data_uri, mimeType="image/png", sizes=["48x48"])] if icon_data_uri else [],
 )
