@@ -4,9 +4,11 @@ pandas>=2.2
 matplotlib>=3.8
 numpy>=1.26
 scikit-learn>=1.4
+scipy>=1.12
 openai>=1.0
 faiss-cpu>=1.7.4
 pymupdf>=1.24
 pillow>=10.0
 pytesseract==0.3.13
 pylatex>=1.0
+requests>=2.31
