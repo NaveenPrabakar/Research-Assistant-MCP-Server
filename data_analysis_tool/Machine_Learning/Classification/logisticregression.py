@@ -3,5 +3,5 @@ from .abstractclassmodel import AbstractClassificationModel
 
 
 class LogisticRegressionModel(AbstractClassificationModel):
-    def _build_model(self, **kwargs):
+    def buildModel(self, **kwargs):
         return LogisticRegression(**kwargs)

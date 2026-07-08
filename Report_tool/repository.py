@@ -9,21 +9,21 @@ class NoteRepository:
     """
 
     def __init__(self):
-        self._notes: list[Note] = []
+        self.notes: list[Note] = []
 
     def add(self, note: Note):
-        self._notes.append(note)
+        self.notes.append(note)
 
     def clear(self):
-        self._notes.clear()
+        self.notes.clear()
 
     def all(self) -> list[Note]:
-        return list(self._notes)
+        return list(self.notes)
 
     def grouped(self) -> dict[str, list[Note]]:
         groups = defaultdict(list)
 
-        for note in self._notes:
+        for note in self.notes:
             groups[note.section].append(note)
 
         return dict(groups)

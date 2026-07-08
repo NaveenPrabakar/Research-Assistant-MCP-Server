@@ -16,16 +16,16 @@ class ReportService:
         self.renderer = renderer
         self.writer = writer
 
-    def add_note(self, content: str, section: str = "Notes") -> None:
+    def addNote(self, content: str, section: str = "Notes") -> None:
         self.repository.add(Note(section, content))
 
     def clear(self) -> None:
         self.repository.clear()
 
-    def note_count(self) -> int:
+    def noteCount(self) -> int:
         return len(self.repository.all())
 
-    def generate_pdf(self, title: str, output: str):
+    def generatePdf(self, title: str, output: str):
         report = Report(title, self.repository.all())
         document = self.renderer.render(report)
         return self.writer.write(document, output)

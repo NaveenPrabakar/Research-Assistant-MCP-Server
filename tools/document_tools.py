@@ -1,3 +1,4 @@
+import json
 import os
 
 from openai import OpenAI
@@ -8,6 +9,7 @@ from document_tool.embeddings import EmbeddingClient
 from document_tool.indexing import FaissIndexBuilder
 from document_tool.pipeline import IngestionPipeline
 from document_tool.retrieval import Retriever, CatalogAssistant
+from OCR_Model import OCRToJSONPipeline, PaddleOCRExtractor, LLMJSONFormatter
 
 from mcp_instance import mcp
 from state import sessions
@@ -41,3 +43,14 @@ def queryDocument(question: str, docId: str) -> str:
     retriever = Retriever(session["index"], session["records"], embedder)
     assistant = CatalogAssistant(retriever, client, model="gpt-4o-mini")
     return assistant.ask(question)
+
+
+@mcp.tool()
+def ocrToJson(path: str) -> str:
+    """Run OCR on an image or PDF and convert the extracted text into a JSON payload."""
+    pipeline = OCRToJSONPipeline(
+        extractor=PaddleOCRExtractor(),
+        formatter=LLMJSONFormatter(client=client, model="gpt-4o-mini"),
+    )
+    payload = pipeline.run(path)
+    return json.dumps(payload, indent=2)

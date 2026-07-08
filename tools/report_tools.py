@@ -21,10 +21,10 @@ def noteForReport(content: str, section: str = "Notes") -> str:
     Save a piece of information to be included in the next generated report,
     grouped under `section`.
     """
-    reportService.add_note(content, section)
+    reportService.addNote(content, section)
     return (
         f"Noted under '{section}' "
-        f"({reportService.note_count()} notes total)"
+        f"({reportService.noteCount()} notes total)"
     )
 
 
@@ -33,7 +33,7 @@ def clearReportNotes() -> str:
     """
     Discard all notes saved so far without generating a report.
     """
-    count = reportService.note_count()
+    count = reportService.noteCount()
     reportService.clear()
     return f"Cleared {count} notes"
 
@@ -46,5 +46,5 @@ def generateLatexReport(
     """
     Compile all saved notes into a PDF at outPath.
     """
-    pdfPath = reportService.generate_pdf(title, outPath)
+    pdfPath = reportService.generatePdf(title, outPath)
     return f"Report compiled to {pdfPath}"

@@ -3,5 +3,5 @@ from .abstractregmodel import AbstractRegressionModel
 
 
 class LinearRegressionModel(AbstractRegressionModel):
-    def _build_model(self, **kwargs):
+    def buildModel(self, **kwargs):
         return LinearRegression(**kwargs)

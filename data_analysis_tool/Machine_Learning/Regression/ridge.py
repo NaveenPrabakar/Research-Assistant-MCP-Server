@@ -3,5 +3,5 @@ from .abstractregmodel import AbstractRegressionModel
 
 
 class RidgeModel(AbstractRegressionModel):
-    def _build_model(self, **kwargs):
+    def buildModel(self, **kwargs):
         return Ridge(**kwargs)

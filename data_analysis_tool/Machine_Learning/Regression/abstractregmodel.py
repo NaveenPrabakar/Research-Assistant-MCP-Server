@@ -5,10 +5,10 @@ class AbstractRegressionModel(ABC):
     """Template for regressors. Subclasses provide the sklearn estimator; fit/predict/score are shared."""
 
     def __init__(self, **kwargs):
-        self.model = self._build_model(**kwargs)
+        self.model = self.buildModel(**kwargs)
 
     @abstractmethod
-    def _build_model(self, **kwargs):
+    def buildModel(self, **kwargs):
         """Return the underlying sklearn estimator."""
 
     def fit(self, X, y):

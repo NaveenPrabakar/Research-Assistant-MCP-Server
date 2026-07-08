@@ -3,5 +3,5 @@ from .abstractclassmodel import AbstractClassificationModel
 
 
 class DecisionTreeModel(AbstractClassificationModel):
-    def _build_model(self, **kwargs):
+    def buildModel(self, **kwargs):
         return DecisionTreeClassifier(**kwargs)

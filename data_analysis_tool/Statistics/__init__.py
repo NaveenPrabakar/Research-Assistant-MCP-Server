@@ -1,8 +1,8 @@
 from .statistics import (
     anova,
-    chi_square,
-    confidence_interval,
+    chiSquare,
+    confidenceInterval,
     correlation,
-    effect_size,
-    t_test,
+    effectSize,
+    tTest,
 )

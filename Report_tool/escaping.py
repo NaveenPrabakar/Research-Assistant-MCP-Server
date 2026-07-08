@@ -1,6 +1,6 @@
 class LatexEscaper:
 
-    _SPECIAL = {
+    specialCharacters = {
         "\\": r"\textbackslash{}",
         "&": r"\&",
         "%": r"\%",
@@ -17,7 +17,7 @@ class LatexEscaper:
     def escape(cls, text: str) -> str:
         text = text.replace("\\", "\x00")
 
-        for c, replacement in cls._SPECIAL.items():
+        for c, replacement in cls.specialCharacters.items():
             if c == "\\":
                 continue
 

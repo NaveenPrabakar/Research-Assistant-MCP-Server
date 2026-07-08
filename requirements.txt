@@ -12,3 +12,4 @@ pillow>=10.0
 pytesseract==0.3.13
 pylatex>=1.0
 requests>=2.31
+paddleocr>=2.7.0.3

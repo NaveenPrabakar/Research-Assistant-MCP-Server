@@ -8,7 +8,7 @@ BASE_URL = "https://api.semanticscholar.org/graph/v1"
 
 @dataclass
 class Paper:
-    paper_id: str
+    paperId: str
     title: str
     abstract: Optional[str]
     authors: list[str]
@@ -19,7 +19,7 @@ class Paper:
     pdf: Optional[str]
 
 
-def search_papers(query: str, limit: int = 3) -> list[Paper]:
+def searchPapers(query: str, limit: int = 3) -> list[Paper]:
     response = requests.get(
         f"{BASE_URL}/paper/search",
         params={
@@ -45,7 +45,7 @@ def search_papers(query: str, limit: int = 3) -> list[Paper]:
     for item in response.json().get("data", []):
         papers.append(
             Paper(
-                paper_id=item.get("paperId"),
+                paperId=item.get("paperId"),
                 title=item.get("title"),
                 abstract=item.get("abstract"),
                 authors=[a.get("name") for a in item.get("authors", []) if a.get("name")],
