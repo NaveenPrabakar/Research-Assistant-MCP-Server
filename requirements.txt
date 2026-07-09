@@ -13,3 +13,5 @@ pytesseract==0.3.13
 pylatex>=1.0
 requests>=2.31
 paddleocr>=2.7.0.3
+moviepy>=2.0.0
+openai-whisper>=20231117
