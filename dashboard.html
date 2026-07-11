@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research MCP Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f5f5;
+        --panel: #ffffff;
+        --text: #333333;
+        --muted: #666666;
+        --success: #52c41a;
+        --warning: #faad14;
+        --info: #1890ff;
+        --border: #d9d9d9;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: var(--panel);
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 24px;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        background: rgba(82, 196, 26, 0.15);
+        border-radius: 20px;
+        color: var(--success);
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+      }
+
+      .section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+      }
+
+      .section h2 {
+        margin: 0 0 16px;
+        font-size: 16px;
+        font-weight: 600;
+        border-bottom: 2px solid var(--border);
+        padding-bottom: 10px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .chip {
+        padding: 8px 12px;
+        border-radius: 4px;
+        background: #f0f5ff;
+        border: 1px solid var(--info);
+        color: var(--info);
+        font-size: 13px;
+      }
+
+      .meta {
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 13px;
+      }
+
+      code {
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 12px;
+      }
+
+      button {
+        margin-top: 16px;
+        border: none;
+        border-radius: 4px;
+        padding: 8px 16px;
+        cursor: pointer;
+        background: var(--info);
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      button:hover {
+        opacity: 0.85;
+      }
+
+      body.dark-mode {
+        --bg: #0f1419;
+        --panel: #1a1d23;
+        --text: #e8eaed;
+        --muted: #9aa0a6;
+        --border: #303134;
+      }
+
+      body.dark-mode .section {
+        background: var(--panel);
+        border-color: var(--border);
+      }
+
+      body.dark-mode code {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        z-index: 100;
+      }
+
+      .theme-toggle:hover {
+        opacity: 0.85;
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          flex-direction: column;
+          text-align: center;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <div class="container">
+      <div class="header">
+        <h1>Research MCP Dashboard</h1>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking status…</span>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2>System Information</h2>
+        <div class="status-row">
+          <span class="status-label">Server Name</span>
+          <span class="status-value" id="serverName">—</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Transport</span>
+          <span class="status-value" id="transport">—</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Dashboard Port</span>
+          <span class="status-value" id="dashboardPort">—</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Uptime</span>
+          <span class="status-value" id="uptime">—</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Capabilities</h2>
+        <div class="chips" id="capabilities"></div>
+      </section>
+
+      <section class="section">
+        <h2>Information</h2>
+        <p class="meta">
+          The MCP endpoint is served by the Python server, and this page is hosted locally on the dashboard port.
+          Open the health endpoint at <code>/health</code> or the JSON summary at <code>/api/summary</code>.
+        </p>
+        <button onclick="loadSummary()">Refresh dashboard</button>
+      </section>
+    </div>
+
+    <script>
+      const gaugeCharts = {};
+
+      function toggleTheme() {
+        const isDarkMode = document.body.classList.toggle('dark-mode');
+        const button = document.querySelector('.theme-toggle');
+        button.textContent = isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+        localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        
+        // Update chart colors
+        Object.keys(gaugeCharts).forEach(id => {
+          updateChartColors(id);
+        });
+      }
+
+      function initTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+          document.body.classList.add('dark-mode');
+          document.querySelector('.theme-toggle').textContent = '☀️ Light Mode';
+        }
+      }
+
+      function updateChartColors(id) {
+        if (gaugeCharts[id]) {
+          gaugeCharts[id].destroy();
+        }
+        // Will be recreated on next load
+      }
+
+      async function loadSummary() {
+        const statusText = document.getElementById('statusText');
+        const serverName = document.getElementById('serverName');
+        const transport = document.getElementById('transport');
+        const dashboardPort = document.getElementById('dashboardPort');
+        const uptime = document.getElementById('uptime');
+        const capabilities = document.getElementById('capabilities');
+
+        try {
+          const response = await fetch('/api/summary');
+          const data = await response.json();
+
+          statusText.textContent = data.status === 'running' ? 'Server running' : 'Server unavailable';
+          serverName.textContent = data.name || 'Research Assistant';
+          transport.textContent = data.transport || 'unknown';
+          dashboardPort.textContent = data.dashboard_port || '—';
+          
+          const hours = Math.floor(data.uptime_seconds / 3600);
+          const mins = Math.floor((data.uptime_seconds % 3600) / 60);
+          const secs = data.uptime_seconds % 60;
+          uptime.textContent = data.uptime_seconds ? `${hours}h ${mins}m ${secs}s` : '—';
+          
+          capabilities.innerHTML = '';
+          (data.capabilities || []).forEach((item) => {
+            const span = document.createElement('span');
+            span.className = 'chip';
+            span.textContent = item;
+            capabilities.appendChild(span);
+          });
+        } catch (error) {
+          console.error('Error loading summary:', error);
+          statusText.textContent = 'Unable to reach dashboard API';
+          serverName.textContent = '—';
+          transport.textContent = '—';
+          dashboardPort.textContent = '—';
+          uptime.textContent = '—';
+          capabilities.innerHTML = '<span class="chip">Offline</span>';
+        }
+      }
+
+      initTheme();
+      loadSummary();
+      setInterval(loadSummary, 5000); // Refresh every 5 seconds
+    </script>
+  </body>
+</html>
